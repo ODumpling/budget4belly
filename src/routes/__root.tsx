@@ -9,8 +9,10 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { PICKER_VARIANTS, pickerHasThemeInside, ProfilePicker } from "../components/ProfilePicker.prototype";
+import { PrototypeSwitcher, usePrototypeVariant } from "../components/PrototypeSwitcher";
 import { ThemeToggle } from "../components/ui";
-import { getUser, signOut, type User } from "../server/auth";
+import { getUser, type User } from "../server/auth";
 import css from "../styles.css?url";
 
 export const Route = createRootRouteWithContext<{ user: User | null }>()({
@@ -63,7 +65,8 @@ const active = { activeProps: { className: "active" } };
 
 function Layout() {
   const { user } = Route.useRouteContext();
-  const router = useRouter();
+  // PROTOTYPE: profile picker variants (?picker=E|A|B|C|D)
+  const picker = usePrototypeVariant("picker", PICKER_VARIANTS);
   return (
     <>
       <header className="topbar">
@@ -85,27 +88,13 @@ function Layout() {
             <Link to="/signup" className="button small">Sign up</Link>
           </nav>
         )}
-        <ThemeToggle />
+        <div className="topbar-end">
+          {!(user && pickerHasThemeInside(picker)) && <ThemeToggle />}
+          {user && <ProfilePicker variant={picker} user={user} />}
+        </div>
       </header>
       <Outlet />
-      {user && (
-        <footer className="footer">
-          <div className="row">
-            <Link to="/food">Food needs</Link>
-            <Link to="/setup">Settings</Link>
-            <button
-              className="link"
-              onClick={async () => {
-                await signOut();
-                await router.invalidate();
-                await router.navigate({ to: "/" });
-              }}
-            >
-              Sign out
-            </button>
-          </div>
-        </footer>
-      )}
+      {user && <PrototypeSwitcher param="picker" variants={PICKER_VARIANTS} current={picker} />}
     </>
   );
 }

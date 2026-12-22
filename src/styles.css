@@ -169,3 +169,69 @@ input[type="file"] { width: 100%; height: auto; }
   .lines li.ingredient .name { flex: 1 0 100%; }
   .lines li.ingredient .qty { flex: 1 1 80px; }
 }
+
+/* ===== PROTOTYPE: profile picker variants (ProfilePicker.prototype.tsx). Delete once one is chosen. ===== */
+.topbar-end { display: flex; align-items: center; gap: 8px; }
+.pp-anchor { position: relative; }
+.pp-avatar { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: var(--accent); color: var(--on-accent); border: 2.5px solid var(--outline); font-family: "Fredoka Variable", system-ui, sans-serif; font-weight: 600; line-height: 1; }
+button.pp-avatar-btn { padding: 0; min-height: 44px; width: 44px; border: none; background: transparent; border-radius: 50%; }
+button.pp-avatar-btn:hover { background: transparent; }
+button.pp-avatar-btn:hover .pp-avatar, button.pp-avatar-btn[aria-expanded="true"] .pp-avatar { box-shadow: 0 0 0 4px var(--track); }
+.pp-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 12px; border: none; background: none; color: var(--text); font-weight: 550; text-decoration: none; justify-content: flex-start; }
+button.pp-item { background: none; color: var(--text); }
+.pp-item:hover, button.pp-item:hover, .pp-item.active { background: var(--track); }
+
+/* A */
+.pp-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: 250px; padding: 8px; background: var(--surface); border: 2.5px solid var(--outline); border-radius: var(--radius); box-shadow: 0 10px 30px rgb(31 11 13 / 0.18); }
+.pp-menu ul { list-style: none; margin: 0; padding: 0; }
+.pp-menu-head { display: flex; flex-direction: column; padding: 8px 12px 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+.pp-menu-head small { overflow-wrap: anywhere; }
+.pp-menu hr { border: none; border-top: 1px solid var(--border); margin: 6px 0; }
+
+/* B */
+button.pp-chip { gap: 8px; padding: 4px 14px 4px 4px; background: transparent; color: var(--text); }
+button.pp-chip:hover { background: var(--track); }
+dialog.pp-sheet { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(360px, 100vw); border-radius: var(--radius) 0 0 var(--radius); border-right: none; padding: 0; }
+.pp-sheet-body { position: relative; display: flex; flex-direction: column; gap: 20px; min-height: 100%; padding: 24px; }
+button.pp-close { position: absolute; top: 12px; right: 12px; width: 44px; padding: 0; font-size: 1.6rem; background: transparent; color: var(--text); border: none; }
+button.pp-close:hover { background: var(--track); }
+.pp-sheet-who { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding-top: 12px; }
+.pp-sheet-who small { overflow-wrap: anywhere; }
+.pp-sheet-links { display: flex; flex-direction: column; gap: 4px; }
+.pp-sheet-link { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 14px; color: var(--text); text-decoration: none; font-weight: 600; }
+.pp-sheet-link span { display: flex; flex-direction: column; }
+.pp-sheet-link small { font-weight: 400; }
+.pp-sheet-link:hover, .pp-sheet-link.active { background: var(--track); }
+.pp-sheet-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-weight: 600; }
+button.pp-sheet-out { margin-top: auto; gap: 8px; }
+
+/* C */
+button.pp-pill { gap: 8px; padding: 3px 12px 3px 3px; background: var(--bg); color: var(--text); border-width: 2px; }
+button.pp-pill:hover, button.pp-pill[aria-expanded="true"] { background: var(--track); }
+@media (max-width: 420px) { .pp-pill-name { display: none; } }
+.pp-panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 20; width: min(340px, calc(100vw - 32px)); padding: 12px; display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 2.5px solid var(--outline); border-radius: var(--radius); box-shadow: 0 10px 30px rgb(31 11 13 / 0.18); }
+.pp-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pp-tiles.three { grid-template-columns: repeat(3, 1fr); }
+.pp-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 84px; padding: 10px; border-radius: 14px; background: var(--bg); border: 1.5px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+a.pp-tile:hover, .pp-tile.active { background: var(--track); border-color: var(--outline); }
+.pp-tile-theme button.theme-toggle { min-height: 0; height: 28px; width: 28px; border: none; }
+.pp-panel-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 4px 0; }
+.pp-panel-foot span { display: flex; flex-direction: column; font-weight: 550; font-size: 0.88rem; min-width: 0; }
+.pp-panel-foot small { overflow-wrap: anywhere; }
+
+/* D */
+.pp-inline { display: flex; align-items: center; gap: 4px; }
+.pp-inline-tray { display: flex; align-items: center; gap: 2px; max-width: 0; overflow: hidden; opacity: 0; transition: max-width 0.25s ease, opacity 0.2s ease; }
+.pp-inline.open .pp-inline-tray { max-width: 640px; opacity: 1; }
+.pp-inline-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: none; background: transparent; color: var(--text); font-weight: 550; font-size: 0.92rem; text-decoration: none; white-space: nowrap; }
+button.pp-inline-btn { background: transparent; color: var(--text); }
+.pp-inline-btn:hover, button.pp-inline-btn:hover, .pp-inline-btn.active { background: var(--track); }
+@media (max-width: 760px) { .pp-inline-btn span { display: none; } }
+.pp-x { width: 40px; height: 40px; font-size: 1.4rem; background: var(--track); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .pp-inline-tray { transition: none; } }
+
+.proto-switcher { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 1000; display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 999px; background: #111; color: #fff; font: 14px/1.2 system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); }
+.proto-switcher span { padding: 0 8px; white-space: nowrap; }
+.proto-switcher small { color: #aaa; margin-left: 4px; }
+.proto-switcher button { min-height: 36px; width: 36px; padding: 0; border: none; border-radius: 50%; background: #333; color: #fff; }
+.proto-switcher button:hover { background: #555; }
